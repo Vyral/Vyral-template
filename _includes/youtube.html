@@ -1,5 +1,19 @@
+{% comment %}
+  The post's YouTube video. When the post has no YouTube link, the post's photo (youtube_alternate_image) takes the
+  video's place at the same size. With neither, nothing is shown.
+{% endcomment %}
+{% assign youtube_id = page.youtube_code | strip | remove: 'https://youtu.be/' | remove: 'https://www.youtube.com/watch?v=' %}
+{% assign post_photo = page.youtube_alternate_image | strip %}
+{% if youtube_id != "" %}
 <div class="youtube-container">
     <iframe title="Youtube video" loading="lazy" class="youtube" width="560" height="315"
-        src="https://www.youtube.com/embed/{{page.youtube_code | remove: 'https://youtu.be/' | remove: 'https://www.youtube.com/watch?v='}}?rel=0"
+        src="https://www.youtube.com/embed/{{ youtube_id }}?rel=0"
         frameborder="0" allowfullscreen></iframe>
 </div>
+{% elsif post_photo != "" %}
+<div class="youtube-container">
+    <img class="youtube youtube-photo" style="object-fit: cover;"
+        src="{% if post_photo contains '://' %}{{ post_photo }}{% else %}{{ site.baseurl }}{{ post_photo }}{% endif %}"
+        alt="{{ page.title | escape }}">
+</div>
+{% endif %}
